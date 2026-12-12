@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import {
   ArrowRight,
@@ -73,6 +74,51 @@ const stats = [
 ];
 
 function Index() {
+  const [contactStatus, setContactStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+
+    if (!name || !email || !message) {
+      setContactStatus("error");
+      return;
+    }
+
+    setContactStatus("sending");
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/ajisoundari@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: "New message from Filter & Fluent",
+        }),
+      });
+      const result: unknown = await response.json();
+      const succeeded = typeof result === "object" && result !== null && "success" in result &&
+        (result.success === true || result.success === "true");
+
+      if (!response.ok || !succeeded) {
+        throw new Error("Form submission failed");
+      }
+
+      form.reset();
+      setContactStatus("success");
+    } catch {
+      setContactStatus("error");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* ===== HERO + NAV (Navy block) ===== */}
@@ -513,13 +559,17 @@ function Index() {
               </div>
             </div>
 
-            <form className="bg-card rounded-3xl p-8 lg:p-10 border border-border/40 shadow-[var(--shadow-card)]" onSubmit={(e) => e.preventDefault()}>
+            <form className="bg-card rounded-3xl p-8 lg:p-10 border border-border/40 shadow-[var(--shadow-card)]" onSubmit={handleContactSubmit} onChange={() => { if (contactStatus !== "sending") setContactStatus("idle"); }}>
               <div className="space-y-5">
                 <div>
                   <label htmlFor="contact-name" className="block text-[11px] tracking-[0.2em] font-semibold uppercase text-coffee mb-2">Name</label>
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
+                    required
+                    maxLength={100}
                     placeholder="Your name"
                     className="w-full rounded-full bg-cream border border-border px-5 py-3 text-sm text-navy-deep placeholder:text-navy-deep/40 focus:outline-none focus:ring-2 focus:ring-gold"
                   />
@@ -528,7 +578,11 @@ function Index() {
                   <label htmlFor="contact-email" className="block text-[11px] tracking-[0.2em] font-semibold uppercase text-coffee mb-2">Email</label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
+                    required
+                    maxLength={255}
                     placeholder="your@email.com"
                     className="w-full rounded-full bg-cream border border-border px-5 py-3 text-sm text-navy-deep placeholder:text-navy-deep/40 focus:outline-none focus:ring-2 focus:ring-gold"
                   />
@@ -537,14 +591,28 @@ function Index() {
                   <label htmlFor="contact-message" className="block text-[11px] tracking-[0.2em] font-semibold uppercase text-coffee mb-2">Message</label>
                   <textarea
                     id="contact-message"
+                    name="message"
                     rows={5}
+                    required
+                    maxLength={2000}
                     placeholder="How can we help you?"
                     className="w-full rounded-2xl bg-cream border border-border px-5 py-4 text-sm text-navy-deep placeholder:text-navy-deep/40 focus:outline-none focus:ring-2 focus:ring-gold resize-none"
                   />
                 </div>
-                <button type="submit" className="btn-gold w-full rounded-full px-8 py-4 text-sm font-semibold inline-flex items-center justify-center gap-2">
-                  Send Message <ArrowRight className="h-4 w-4" />
+                <button type="submit" disabled={contactStatus === "sending"} className="btn-gold w-full rounded-full px-8 py-4 text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:cursor-wait disabled:opacity-70">
+                  {contactStatus === "sending" ? "Sending…" : "Send Message"} {contactStatus !== "sending" && <ArrowRight className="h-4 w-4" />}
                 </button>
+                {contactStatus !== "idle" && contactStatus !== "sending" && (
+                  <p
+                    role={contactStatus === "error" ? "alert" : "status"}
+                    aria-live={contactStatus === "error" ? "assertive" : "polite"}
+                    className={`text-sm leading-relaxed ${contactStatus === "success" ? "text-navy-deep" : "text-coffee"}`}
+                  >
+                    {contactStatus === "success"
+                      ? "Thank you — your message was submitted successfully."
+                      : "We couldn’t submit your message. Please check the fields and try again, or email ajisoundari@gmail.com."}
+                  </p>
+                )}
               </div>
             </form>
           </div>
