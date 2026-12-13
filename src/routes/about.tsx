@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/brand-logo";
+import { MobileMenu } from "@/components/mobile-menu";
 import { BookOpen, Sparkles, GraduationCap, ArrowRight } from "lucide-react";
 import kolam from "@/assets/kolam-mandala.png";
 import coffeeBranch from "@/assets/coffee-branch.png";
@@ -27,7 +28,7 @@ function AboutPage() {
         <img src={kolam} alt="" className="pointer-events-none absolute -top-32 -left-32 w-[520px] opacity-[0.06]" />
         <img src={coffeeBranch} alt="" className="pointer-events-none absolute -bottom-24 -right-24 w-[420px] opacity-[0.07]" />
 
-        <nav className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-10 pt-6 flex items-center justify-between gap-6">
+        <nav className="relative z-20 mx-auto max-w-[1400px] px-6 lg:px-10 pt-6 flex items-center justify-between gap-6">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo />
             <span className="font-serif text-xl tracking-wide text-cream">Filter &amp; Fluent</span>
@@ -54,6 +55,7 @@ function AboutPage() {
           <Link to="/" hash="contact" className="btn-gold rounded-full px-7 py-3 text-sm font-semibold whitespace-nowrap">
             Get Started
           </Link>
+          <MobileMenu links={navLinks} activeLabel="About" />
         </nav>
 
         {/* HERO */}

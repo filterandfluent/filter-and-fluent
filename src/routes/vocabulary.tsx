@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/brand-logo";
+import { MobileMenu } from "@/components/mobile-menu";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -432,7 +433,7 @@ function VocabularyPage() {
         <img src={kolam} alt="" className="pointer-events-none absolute -top-32 -left-32 w-[520px] opacity-[0.06]" />
         <img src={coffeeBranch} alt="" className="pointer-events-none absolute -bottom-24 -right-24 w-[420px] opacity-[0.07]" />
 
-        <nav className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-10 pt-6 flex items-center justify-between gap-6">
+        <nav className="relative z-20 mx-auto max-w-[1400px] px-6 lg:px-10 pt-6 flex items-center justify-between gap-6">
           <Link to="/" className="flex items-center gap-3">
             <BrandLogo />
             <span className="font-serif text-xl tracking-wide text-cream">Filter &amp; Fluent</span>
@@ -454,9 +455,11 @@ function VocabularyPage() {
               );
             })}
           </ul>
+
           <Link to="/" hash="contact" className="btn-gold rounded-full px-7 py-3 text-sm font-semibold whitespace-nowrap">
             Get Started
           </Link>
+          <MobileMenu links={navLinks} activeLabel="Vocabulary" />
         </nav>
 
         <div className="relative z-10 mx-auto max-w-[1200px] px-6 lg:px-10 py-20 lg:py-28">

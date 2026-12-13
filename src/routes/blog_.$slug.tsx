@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/brand-logo";
+import { MobileMenu } from "@/components/mobile-menu";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
@@ -942,6 +943,17 @@ function ArticlePage() {
               </Link>
             </li>
           </ul>
+          <MobileMenu
+            desktopBreakpoint="md"
+            activeLabel="Journal"
+            links={[
+              { label: "Home", to: "/" },
+              { label: "About", to: "/about" },
+              { label: "Grammar", to: "/grammar" },
+              { label: "Vocabulary", to: "/vocabulary" },
+              { label: "Journal", to: "/blog" },
+            ]}
+          />
         </nav>
 
         <div className="relative overflow-hidden">

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/brand-logo";
+import { MobileMenu } from "@/components/mobile-menu";
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -441,6 +442,17 @@ function BlogPage() {
               </Link>
             </li>
           </ul>
+          <MobileMenu
+            desktopBreakpoint="md"
+            activeLabel="Journal"
+            links={[
+              { label: "Home", to: "/" },
+              { label: "About", to: "/about" },
+              { label: "Grammar", to: "/grammar" },
+              { label: "Vocabulary", to: "/vocabulary" },
+              { label: "Journal", to: "/blog" },
+            ]}
+          />
         </nav>
 
         {/* Hero banner */}

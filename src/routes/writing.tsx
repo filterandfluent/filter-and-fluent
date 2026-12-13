@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { MobileMenu } from "@/components/mobile-menu";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import kolam from "@/assets/kolam-mandala.png";
@@ -159,7 +160,7 @@ function WritingPage() {
           alt=""
           className="pointer-events-none absolute -bottom-24 -right-24 w-[420px] opacity-[0.07]"
         />
-        <nav className="relative z-10 mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 pt-6 lg:px-10">
+        <nav className="relative z-20 mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 pt-6 lg:px-10">
           <Link to="/" className="flex items-center gap-3">
             <BrandLogo />
             <span className="font-serif text-xl text-cream">Filter &amp; Fluent</span>
@@ -191,6 +192,7 @@ function WritingPage() {
           >
             Get Started
           </Link>
+          <MobileMenu links={navLinks} activeLabel="Writing" />
         </nav>
 
         <div className="relative z-10 mx-auto max-w-[1120px] px-6 py-20 text-center lg:px-10 lg:py-28">
