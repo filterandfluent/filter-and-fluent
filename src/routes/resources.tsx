@@ -107,29 +107,33 @@ interface Resource {
   category: Category;
   level: Level;
   type: string;
+  downloadUrl?: string;
 }
 
 const resources: Resource[] = [
   {
     title: "Tenses at a Glance",
-    desc: "A one-page map of all twelve tenses with signal words and example sentences.",
+    desc: "A one-page reference chart of all 12 English tenses, with their uses, example sentences and signal words.",
     category: "Grammar",
     level: "Beginner",
-    type: "PDF Notes",
+    type: "PDF Notes · 1 page",
+    downloadUrl: "/tenses-at-a-glance.pdf",
   },
   {
     title: "Punctuation Practice Pack",
-    desc: "Commas, semicolons and apostrophes — twenty graded exercises with an answer key.",
+    desc: "An 11-page printable pack covering capitals, sentence-ending marks, commas, apostrophes and speech marks—with 20 exercises and an answer key.",
     category: "Grammar",
     level: "Intermediate",
-    type: "Worksheet",
+    type: "Worksheet · 11 pages",
+    downloadUrl: "/punctuation-practice-pack.pdf",
   },
   {
     title: "150 Everyday Power Words",
-    desc: "High-frequency words grouped by theme, each with a natural example line.",
+    desc: "A 12-page beginner-friendly collection of 150 everyday words across 10 themes, with easy meanings, example sentences and a 10-question quiz with answers.",
     category: "Vocabulary",
     level: "Beginner",
-    type: "PDF Notes",
+    type: "PDF Notes · 12 pages",
+    downloadUrl: "/150-everyday-power-words.pdf",
   },
   {
     title: "Academic Word Builder",
@@ -494,6 +498,9 @@ function ResourcesPage() {
 }
 
 /* ---------- Reusable resource card ---------- */
+const downloadControlClassName =
+  "mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-cream text-navy-deep px-5 py-3 text-sm font-semibold hover:bg-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep";
+
 function ResourceCard({ resource }: { resource: Resource }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl bg-navy/60 border border-cream/10 transition-all hover:-translate-y-1 hover:border-gold/60">
@@ -523,13 +530,24 @@ function ResourceCard({ resource }: { resource: Resource }) {
           </span>
         </div>
 
-        <button
-          type="button"
-          className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-cream text-navy-deep px-5 py-3 text-sm font-semibold hover:bg-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
-          aria-label={`Download ${resource.title}`}
-        >
-          <Download className="h-4 w-4" strokeWidth={1.7} aria-hidden /> Download
-        </button>
+        {resource.downloadUrl ? (
+          <a
+            href={resource.downloadUrl}
+            download
+            className={downloadControlClassName}
+            aria-label={`Download ${resource.title}`}
+          >
+            <Download className="h-4 w-4" strokeWidth={1.7} aria-hidden /> Download
+          </a>
+        ) : (
+          <button
+            type="button"
+            className={downloadControlClassName}
+            aria-label={`Download ${resource.title}`}
+          >
+            <Download className="h-4 w-4" strokeWidth={1.7} aria-hidden /> Download
+          </button>
+        )}
       </div>
     </article>
   );
